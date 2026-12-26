@@ -1,0 +1,54 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0f2342;
+  --color-brandBlue: #0077d4;
+  --color-brandGold: #f5b800;
+  --color-brandGoldHover: #e0a800;
+  --color-softBg: #f4f7fb;
+  --font-sans: 'DM Sans Variable', sans-serif;
+}
+
+@layer base {
+  button, summary { cursor: pointer; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--color-brandBlue); outline-offset: 2px; }
+}
+
+/* Latar hero: deretan lengkung kampus, memudar di belakang teks */
+@utility bg-hero {
+  background:
+    linear-gradient(105deg, #e6f1fb 25%, rgb(230 241 251 / 0.35) 100%),
+    url("data:image/svg+xml,%3Csvg width='120' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M16 150V72C16 42 41 29 60 10C79 29 104 42 104 72V150Z' fill='%230077D4' fill-opacity='.14'/%3E%3Cpath d='M28 150V77C28 54 46 43 60 28C74 43 92 54 92 77V150Z' fill='%23fff' fill-opacity='.45'/%3E%3C/svg%3E") center top,
+    #e6f1fb;
+}
+
+html { scrollbar-gutter: stable; }
+dialog { overscroll-behavior: contain; }
+
+/* Pergantian halaman halus; header tetap diam di tempat */
+header { view-transition-name: header; }
+::view-transition-old(root) { animation-duration: 0.12s; }
+::view-transition-new(root) { animation-duration: 0.28s; }
+
+@keyframes muncul {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@utility animate-muncul { animation: muncul 0.18s ease-out; }
+
+dialog[open] { animation: modal 0.25s ease-out; }
+dialog::backdrop { background: rgb(15 35 66 / 0.6); backdrop-filter: blur(4px); }
+@keyframes modal {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Tanya jawab membuka dengan halus di browser yang mendukung */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height 0.25s ease, content-visibility 0.25s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::details-content, ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; transition: none !important; }
+}
